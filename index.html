@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Shubho Bibaho — Anindita &amp; Koustav | 12th February 2027</title>
+
+  <!-- Google Fonts matching traditional Bengali & English wedding stationery -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --crimson: #8f1616;
+      --crimson-dark: #6b0f0f;
+      --gold: #a8864c;
+      --gold-dark: #85652d;
+      --parchment-light: #fdf9f1;
+      --parchment-mid: #f8f0e3;
+      --parchment-border: #e5d5bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      /* Warm deep velvet burgundy-brown ambient backdrop */
+      background:
+        radial-gradient(circle at 50% 35%, #4a1c1f 0%, #2b0f12 52%, #19080a 100%);
+      color: #f8f0e3;
+    }
+
+    /* Subtle ambient damask/grain texture overlay */
+    .ambient-bg::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(212, 175, 110, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 0;
+    }
+
+    /* 3D Book / Card Stage */
+    .book-stage {
+      perspective: 2200px;
+      perspective-origin: 50% 50%;
+      width: min(94vw, 900px);
+      max-height: calc(100dvh - 150px);
+      aspect-ratio: 1.414 / 1;
+      position: relative;
+      margin: 0 auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Ensure landscape card never exceeds viewport height on wide/short screens */
+    @media (min-aspect-ratio: 1.2/1) {
+      .book-stage {
+        width: min(92vw, calc((100dvh - 155px) * 1.414), 920px);
+      }
+    }
+
+    /* Soft ambient drop shadow beneath the physical card stack */
+    .book-shadow {
+      position: absolute;
+      inset: 2% 1.5% -2.5% 1.5%;
+      background: rgba(0, 0, 0, 0.55);
+      filter: blur(22px);
+      border-radius: 14px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle stacked paper edges on the right side */
+    .paper-stack-edge {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: -5px;
+      width: 6px;
+      background: repeating-linear-gradient(
+        to right,
+        #f7efe1 0px,
+        #f7efe1 1px,
+        #d8c7ad 1px,
+        #d8c7ad 2px
+      );
+      border-radius: 0 4px 4px 0;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.35);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Individual 3D Page Leaf */
+    .page-leaf {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.45s ease;
+      border-radius: 6px;
+      will-change: transform;
+    }
+
+    .page-leaf.flipped {
+      transform: rotateY(-180deg);
+      pointer-events: none;
+    }
+
+    /* Front & Back Faces of each leaf */
+    .page-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.32),
+        inset 0 0 0 1px rgba(168, 134, 76, 0.25);
+    }
+
+    /* Back face of a turned page (warm cream paper texture) */
+    .page-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #f6ecdc 0%, #ede0cb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Realistic spine crease shadow on the left edge of every page */
+    .page-face::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 28px;
+      background: linear-gradient(
+        to right,
+        rgba(38, 18, 10, 0.16) 0%,
+        rgba(38, 18, 10, 0.05) 35%,
+        rgba(38, 18, 10, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Dynamic fold lighting overlay during turn */
+    .fold-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.04) 48%,
+        rgba(255, 255, 255, 0.18) 52%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .page-leaf.turning .fold-sheen {
+      opacity: 1;
+    }
+
+    /* Pure unmodified photo container */
+    .photo-page-container {
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+    }
+
+    .photo-page-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      /* Zero filters, zero tints, zero alterations */
+      filter: none;
+    }
+
+    /* =========================================
+       COVER PAGE (Page 1) — Container-Query Scaled
+       ========================================= */
+    .cover-canvas {
+      container-type: inline-size;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 45%, #fffdf8 0%, #fdf8ee 55%, #f6ebda 100%);
+      color: var(--crimson);
+      overflow: hidden;
+    }
+
+    /* Typography helpers */
+    .font-bengali {
+      font-family: 'Noto Serif Bengali', serif;
+    }
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+    .font-serif-royal {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Cover Inner Content Layout using cqw for 100% crisp scaling at all sizes */
+    .cover-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      padding: 4.5cqw 7.5cqw 3.8cqw 7.5cqw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-top-bengali {
+      font-size: 2.35cqw;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .cover-top-sanskrit {
+      font-size: 1.45cqw;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 0.25cqw;
+    }
+
+    .cover-couple-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.2cqw 0;
+    }
+
+    .cover-couple-names {
+      font-size: 6.8cqw;
+      line-height: 1.05;
+      color: var(--crimson);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 1.8cqw;
+    }
+
+    .cover-couple-amp {
+      font-size: 4.2cqw;
+      color: var(--gold-dark);
+      font-style: italic;
+    }
+
+    /* Guest Name Plaque */
+    .guest-plaque {
+      background: linear-gradient(
+        90deg,
+        rgba(168, 134, 76, 0.04) 0%,
+        rgba(168, 134, 76, 0.14) 50%,
+        rgba(168, 134, 76, 0.04) 100%
+      );
+      border-top: 1px solid rgba(154, 27, 27, 0.35);
+      border-bottom: 1px solid rgba(154, 27, 27, 0.35);
+      padding: 1.1cqw 4.5cqw;
+      min-width: 56%;
+      max-width: 82%;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    .guest-plaque:hover {
+      background: linear-gradient(
+        90deg,
+        rgba(168, 134, 76, 0.08) 0%,
+        rgba(168, 134, 76, 0.22) 50%,
+        rgba(168, 134, 76, 0.08) 100%
+      );
+    }
+
+    .guest-label {
+      font-size: 1.25cqw;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8cqw;
+    }
+
+    .guest-label-bn {
+      font-size: 1.35cqw;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--crimson);
+      opacity: 0.85;
+    }
+
+    .guest-name-display {
+      font-size: 3.1cqw;
+      font-weight: 700;
+      color: #4a0e0e;
+      line-height: 1.2;
+      margin-top: 0.25cqw;
+      word-break: break-word;
+    }
+
+    /* Live Countdown Boxes */
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8cqw;
+      margin-top: 0.3cqw;
+    }
+
+    .countdown-box {
+      background: linear-gradient(180deg, #9a1b1b 0%, #741010 100%);
+      border: 1.5px solid #c9a45c;
+      border-radius: 0.9cqw;
+      width: 9.8cqw;
+      padding: 1.0cqw 0.5cqw 0.85cqw 0.5cqw;
+      box-shadow: 0 3px 10px rgba(116, 16, 16, 0.22), inset 0 1px 0 rgba(255, 236, 196, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .countdown-num {
+      font-size: 2.75cqw;
+      font-weight: 700;
+      color: #fffaf0;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-unit {
+      font-size: 1.05cqw;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f3d79e;
+      margin-top: 0.25cqw;
+      font-weight: 600;
+    }
+
+    .countdown-celebrate {
+      font-size: 2.2cqw;
+      font-weight: 700;
+      color: var(--crimson);
+      background: rgba(168, 134, 76, 0.16);
+      border: 1px solid var(--gold);
+      padding: 1cqw 2.8cqw;
+      border-radius: 999px;
+    }
+
+    /* Venue Footer Line */
+    .cover-venue {
+      font-size: 1.48cqw;
+      font-weight: 600;
+      color: #5c1919;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      max-width: 88%;
+    }
+
+    /* Subtle "Flip to Open" prompt in bottom-right */
+    .flip-prompt-btn {
+      position: absolute;
+      right: 4.2cqw;
+      bottom: 3.1cqw;
+      z-index: 15;
+      font-size: 1.35cqw;
+      font-weight: 600;
+      color: var(--crimson);
+      background: rgba(253, 249, 241, 0.92);
+      border: 1px solid rgba(154, 27, 27, 0.35);
+      padding: 0.55cqw 1.35cqw;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45cqw;
+      box-shadow: 0 2px 8px rgba(128, 19, 19, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .flip-prompt-btn:hover {
+      background: var(--crimson);
+      color: #fffaf0;
+      transform: translateX(2px);
+    }
+
+    /* Edge click zones for intuitive flipping */
+    .edge-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14%;
+      z-index: 25;
+      cursor: pointer;
+    }
+    .edge-zone-left { left: 0; }
+    .edge-zone-right { right: 0; }
+
+    /* Custom scrollbar for zoom modal */
+    .zoom-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .zoom-scroll::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .zoom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(201, 164, 92, 0.5);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="ambient-bg flex flex-col items-center justify-between min-h-[100dvh] py-3 px-2 sm:py-5 sm:px-4">
+
+  <!-- Top Minimal Header -->
+  <header class="relative z-20 w-full max-w-4xl flex items-center justify-between px-2 sm:px-4 mb-2">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
+      <span class="font-cinzel text-xs sm:text-sm tracking-[0.18em] text-amber-100/90 uppercase">
+        Anindita &amp; Koustav
+      </span>
+    </div>
+    <div class="text-[11px] sm:text-xs text-amber-200/75 tracking-wide hidden sm:block">
+      Swipe, click edges, or use arrow keys to flip pages
+    </div>
+    <button
+      id="topPersonalizeBtn"
+      type="button"
+      class="text-xs font-medium px-3 py-1.5 rounded-full bg-amber-900/40 hover:bg-amber-800/60 border border-amber-400/35 text-amber-100 transition flex items-center gap-1.5 cursor-pointer"
+      title="Personalize guest name and copy shareable link"
+    >
+      <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+      </svg>
+      <span>Personalize &amp; Share</span>
+    </button>
+  </header>
+
+  <!-- Main 3D Flip-Page Card Stage -->
+  <main class="relative z-10 flex-1 w-full flex items-center justify-center my-1">
+    <div id="bookStage" class="book-stage" aria-label="Interactive Wedding Invitation">
+      <div class="book-shadow"></div>
+      <div class="paper-stack-edge"></div>
+
+      <!-- Left & Right Edge Click Zones -->
+      <div id="edgePrev" class="edge-zone edge-zone-left" title="Previous Page" aria-label="Previous Page"></div>
+      <div id="edgeNext" class="edge-zone edge-zone-right" title="Next Page" aria-label="Next Page"></div>
+
+      <!-- =========================================================
+           PAGE 4 (Bottom Leaf): Formal Bengali Wedding Invitation
+           ========================================================= -->
+      <div class="page-leaf" id="leaf-3" data-page="3" style="z-index: 1;">
+        <div class="page-face">
+          <div class="photo-page-container">
+            <img
+              src="WhatsApp Image 2026-12-22 at 3.51.06 PM.jpg"
+              alt="Formal Bengali Wedding Invitation Card for Anindita and Koustav"
+              class="photo-page-img"
+              draggable="false"
+            />
+          </div>
+          <div class="fold-sheen"></div>
+        </div>
+        <div class="page-back"></div>
+      </div>
+
+      <!-- =========================================================
+           PAGE 3: English Wedding Invitation Card
+           ========================================================= -->
+      <div class="page-leaf" id="leaf-2" data-page="2" style="z-index: 2;">
+        <div class="page-face">
+          <div class="photo-page-container">
+            <img
+              src="WhatsApp Image 2026-12-22 at 3.51.05 PM (1).jpg"
+              alt="English Wedding Invitation Card for Anindita and Koustav"
+              class="photo-page-img"
+              draggable="false"
+            />
+          </div>
+          <div class="fold-sheen"></div>
+        </div>
+        <div class="page-back"></div>
+      </div>
+
+      <!-- =========================================================
+           PAGE 2: Bengali "শুভ বিবাহ" Title / Envelope Card
+           ========================================================= -->
+      <div class="page-leaf" id="leaf-1" data-page="1" style="z-index: 3;">
+        <div class="page-face">
+          <div class="photo-page-container">
+            <img
+              src="WhatsApp Image 2026-12-22 at 3.51.05 PM.jpeg"
+              alt="Bengali Shubho Bibaho Title Card for Anindita and Koustav"
+              class="photo-page-img"
+              draggable="false"
+            />
+          </div>
+          <div class="fold-sheen"></div>
+        </div>
+        <div class="page-back"></div>
+      </div>
+
+      <!-- =========================================================
+           PAGE 1 (Front Cover): Matching Traditional Bengali Aesthetic
+           ========================================================= -->
+      <div class="page-leaf" id="leaf-0" data-page="0" style="z-index: 4;">
+        <div class="page-face">
+          <div class="cover-canvas">
+
+            <!-- Delicate Hand-Drawn Style SVG Floral Vines, Scalloped Crimson Border & Chandmala Tassels -->
+            <svg
+              class="absolute inset-0 w-full h-full pointer-events-none"
+              viewBox="0 0 1000 707"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <!-- Soft peach/amber floral blossom -->
+                <g id="blossom">
+                  <ellipse cx="0" cy="-9" rx="4.5" ry="9" fill="#f3c59f" opacity="0.45" />
+                  <ellipse cx="0" cy="9" rx="4.5" ry="9" fill="#f3c59f" opacity="0.45" />
+                  <ellipse cx="-9" cy="0" rx="9" ry="4.5" fill="#f3c59f" opacity="0.45" />
+                  <ellipse cx="9" cy="0" rx="9" ry="4.5" fill="#f3c59f" opacity="0.45" />
+                  <circle cx="0" cy="0" r="3.5" fill="#d97a38" opacity="0.55" />
+                </g>
+                <!-- Hanging Red Chandmala / Tassel Motif -->
+                <g id="chandmala">
+                  <circle cx="0" cy="0" r="24" fill="none" stroke="#9A1B1B" stroke-width="2.6" />
+                  <circle cx="0" cy="0" r="18" fill="none" stroke="#9A1B1B" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <circle cx="0" cy="0" r="6" fill="#9A1B1B" />
+                  <!-- Inner petals -->
+                  <path d="M0 -15 L3 -6 L0 -2 L-3 -6 Z" fill="#9A1B1B" />
+                  <path d="M0 15 L3 6 L0 2 L-3 6 Z" fill="#9A1B1B" />
+                  <path d="M-15 0 L-6 3 L-2 0 L-6 -3 Z" fill="#9A1B1B" />
+                  <path d="M15 0 L6 3 L2 0 L6 -3 Z" fill="#9A1B1B" />
+                  <!-- Hanging strings & droplets -->
+                  <line x1="-13" y1="20" x2="-13" y2="110" stroke="#9A1B1B" stroke-width="1.5" />
+                  <path d="M-13 110 C-17 120 -16 128 -13 135 C-10 128 -9 120 -13 110 Z" fill="#9A1B1B" />
+                  <line x1="0" y1="24" x2="0" y2="155" stroke="#9A1B1B" stroke-width="1.6" />
+                  <path d="M0 155 C-4.5 166 -3.5 176 0 184 C3.5 176 4.5 166 0 155 Z" fill="#9A1B1B" />
+                  <line x1="13" y1="20" x2="13" y2="110" stroke="#9A1B1B" stroke-width="1.5" />
+                  <path d="M13 110 C9 120 10 128 13 135 C16 128 17 120 13 110 Z" fill="#9A1B1B" />
+                </g>
+              </defs>
+
+              <!-- Subtle scattered floral vine background accents -->
+              <g opacity="0.65">
+                <path d="M35 190 Q95 160 130 220 T110 340 T145 470" fill="none" stroke="#c79b6b" stroke-width="1.2" />
+                <path d="M965 190 Q905 160 870 220 T890 340 T855 470" fill="none" stroke="#c79b6b" stroke-width="1.2" />
+                <use href="#blossom" x="85" y="185" transform="scale(0.95)" />
+                <use href="#blossom" x="125" y="295" transform="scale(0.85)" />
+                <use href="#blossom" x="78" y="425" transform="scale(1.0)" />
+                <use href="#blossom" x="145" y="545" transform="scale(0.9)" />
+                <use href="#blossom" x="915" y="185" transform="scale(0.95)" />
+                <use href="#blossom" x="875" y="295" transform="scale(0.85)" />
+                <use href="#blossom" x="922" y="425" transform="scale(1.0)" />
+                <use href="#blossom" x="855" y="545" transform="scale(0.9)" />
+                <use href="#blossom" x="260" y="72" transform="scale(0.75)" />
+                <use href="#blossom" x="740" y="72" transform="scale(0.75)" />
+                <!-- Tiny vermilion berry dots -->
+                <circle cx="112" cy="245" r="2.2" fill="#b32a2a" opacity="0.55" />
+                <circle cx="96" cy="360" r="2" fill="#b32a2a" opacity="0.55" />
+                <circle cx="888" cy="245" r="2.2" fill="#b32a2a" opacity="0.55" />
+                <circle cx="904" cy="360" r="2" fill="#b32a2a" opacity="0.55" />
+              </g>
+
+              <!-- Outer Crimson Ornamental Frame -->
+              <rect x="24" y="22" width="952" height="663" rx="6" fill="none" stroke="#8F1616" stroke-width="2.6" />
+              <!-- Inner Antique Gold Frame -->
+              <rect x="33" y="31" width="934" height="645" rx="4" fill="none" stroke="#B69150" stroke-width="1.2" stroke-dasharray="6 4" />
+
+              <!-- Hanging Red Chandmala Motifs in Top Left & Top Right -->
+              <use href="#chandmala" x="78" y="74" />
+              <use href="#chandmala" x="922" y="74" />
+
+              <!-- Antique Gold / Crimson Corner Flourishes (Bottom Left & Bottom Right) -->
+              <g stroke="#9A1B1B" fill="none" stroke-width="2" opacity="0.88">
+                <path d="M44 630 Q44 662 76 662 M54 615 Q58 650 96 652 M48 648 C65 645 75 635 82 618" />
+                <path d="M956 630 Q956 662 924 662 M946 615 Q942 650 904 652 M952 648 C935 645 925 635 918 618" />
+              </g>
+              <g fill="#A8864C" opacity="0.7">
+                <circle cx="66" cy="642" r="4" />
+                <circle cx="934" cy="642" r="4" />
+              </g>
+            </svg>
+
+            <!-- Cover Page Content -->
+            <div class="cover-content">
+              <!-- Top Auspicious Header -->
+              <div>
+                <div class="cover-top-bengali font-bengali">শুভ বিবাহ</div>
+                <div class="cover-top-sanskrit font-cinzel">Shree Shree Prajapataya Namah</div>
+              </div>
+
+              <!-- Couple Names -->
+              <div class="cover-couple-wrap">
+                <div class="cover-couple-names font-script">
+                  <span>Anindita</span>
+                  <span class="cover-couple-amp font-serif-royal">&amp;</span>
+                  <span>Koustav</span>
+                </div>
+                <!-- Delicate Gold Ornamental Divider -->
+                <div class="flex items-center justify-center gap-2 mt-[0.3cqw] w-[36cqw]">
+                  <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#A8864C] to-[#9A1B1B]"></div>
+                  <svg class="w-[2cqw] h-[2cqw] text-[#9A1B1B]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+                  </svg>
+                  <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#A8864C] to-[#9A1B1B]"></div>
+                </div>
+              </div>
+
+              <!-- Customizable Guest Name Plaque -->
+              <div
+                id="guestPlaque"
+                class="guest-plaque"
+                role="button"
+                tabindex="0"
+                title="Click to customize guest name"
+              >
+                <div class="guest-label font-cinzel">
+                  <span>Cordially Inviting</span>
+                  <span>•</span>
+                  <span class="guest-label-bn font-bengali">সাদর আমন্ত্রণ</span>
+                </div>
+                <div id="coverGuestName" class="guest-name-display font-serif-royal">
+                  Dear Guest &amp; Family
+                </div>
+              </div>
+
+              <!-- Live Countdown Timer to 12 Feb 2027, 6:00 PM IST -->
+              <div id="countdownWrapper">
+                <div id="countdownGrid" class="countdown-grid">
+                  <div class="countdown-box">
+                    <div id="cdDays" class="countdown-num font-cinzel">--</div>
+                    <div class="countdown-unit">Days</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div id="cdHours" class="countdown-num font-cinzel">--</div>
+                    <div class="countdown-unit">Hours</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div id="cdMinutes" class="countdown-num font-cinzel">--</div>
+                    <div class="countdown-unit">Mins</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div id="cdSeconds" class="countdown-num font-cinzel">--</div>
+                    <div class="countdown-unit">Secs</div>
+                  </div>
+                </div>
+                <div id="countdownCelebrate" class="countdown-celebrate font-serif-royal hidden">
+                  Today is the Wedding Day! • শুভ বিবাহ!
+                </div>
+              </div>
+
+              <!-- Date & Venue Footer -->
+              <div class="cover-venue font-serif-royal">
+                Friday, 12th February 2027 &bull; 6:00 PM Onwards<br />
+                &ldquo;Arjama&rdquo;, 838 Lake Town, Block &lsquo;A&rsquo;, Kolkata
+              </div>
+            </div>
+
+            <!-- Interactive Flip to Open Prompt -->
+            <button
+              id="coverFlipPrompt"
+              type="button"
+              class="flip-prompt-btn font-cinzel"
+            >
+              <span>Flip to Open</span>
+              <span>&rarr;</span>
+            </button>
+
+          </div>
+          <div class="fold-sheen"></div>
+        </div>
+        <div class="page-back"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Bottom Navigation Toolbar -->
+  <footer class="relative z-20 w-full max-w-3xl mt-2 px-1">
+    <div class="bg-[#230c0e]/90 backdrop-blur-md border border-amber-400/25 rounded-2xl px-2.5 py-2 sm:px-4 sm:py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2">
+
+      <!-- Prev Button -->
+      <button
+        id="btnPrev"
+        type="button"
+        class="px-3 py-2 rounded-xl bg-amber-950/60 hover:bg-amber-900/70 disabled:opacity-35 disabled:pointer-events-none border border-amber-400/25 text-amber-100 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 cursor-pointer"
+        aria-label="Previous page"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+        <span class="hidden sm:inline">Prev</span>
+      </button>
+
+      <!-- Clickable Page Pills -->
+      <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap justify-center" role="tablist" aria-label="Invitation pages">
+        <button type="button" class="page-pill px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer" data-target="0">1. Cover</button>
+        <button type="button" class="page-pill px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer" data-target="1">2. Title</button>
+        <button type="button" class="page-pill px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer" data-target="2">3. English</button>
+        <button type="button" class="page-pill px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer" data-target="3">4. Bengali</button>
+      </div>
+
+      <!-- Right Actions: Zoom & Next -->
+      <div class="flex items-center gap-1.5">
+        <button
+          id="btnZoom"
+          type="button"
+          class="px-2.5 py-2 rounded-xl bg-amber-950/60 hover:bg-amber-900/70 disabled:opacity-35 disabled:pointer-events-none border border-amber-400/25 text-amber-200 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 cursor-pointer"
+          title="Zoom / Inspect full photo"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+          </svg>
+          <span class="hidden md:inline">Zoom</span>
+        </button>
+
+        <button
+          id="btnNext"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#9a1b1b] to-[#7c1212] hover:from-[#ad2020] hover:to-[#8f1616] disabled:opacity-35 disabled:pointer-events-none border border-amber-300/35 text-amber-50 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 cursor-pointer shadow-md"
+          aria-label="Next page"
+        >
+          <span class="hidden sm:inline">Next</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PERSONALIZE & SHARE MODAL
+       ========================================================= -->
+  <div
+    id="personalizeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="w-full max-w-md bg-[#fdf9f1] text-[#4a0e0e] rounded-2xl border-2 border-[#c9a45c] shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-[#8f1616] to-[#6b0f0f] px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 id="modalTitle" class="font-cinzel text-base font-semibold text-amber-50 tracking-wide">
+            Personalize Invitation
+          </h2>
+          <p class="text-xs text-amber-200/85 mt-0.5">Customize guest name &amp; create a personal link</p>
+        </div>
+        <button
+          id="closePersonalizeModal"
+          type="button"
+          class="text-amber-100/80 hover:text-white p-1 rounded-lg cursor-pointer"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div>
+          <label for="guestNameInput" class="block text-xs font-semibold uppercase tracking-wider text-[#85652d] mb-1.5">
+            Guest Name
+          </label>
+          <input
+            id="guestNameInput"
+            type="text"
+            placeholder="e.g., Dr. &amp; Mrs. Sen or Sayan &amp; Family"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6c2a1] bg-white text-[#4a0e0e] font-serif-royal text-lg focus:outline-none focus:ring-2 focus:ring-[#9a1b1b]/40 focus:border-[#9a1b1b]"
+            maxlength="60"
+          />
+          <p class="text-[11px] text-[#7a5a3a] mt-1.5">
+            Updates live on the Cover Page immediately.
+          </p>
+        </div>
+
+        <div class="bg-[#f5ebd9] rounded-xl p-3 border border-[#e2cfb0]">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#85652d] mb-1">
+            Personalized Shareable Link
+          </div>
+          <div id="shareUrlPreview" class="text-xs text-[#5c1919] break-all font-mono select-all bg-white/70 p-2 rounded-lg border border-[#e5d5bc]"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            id="resetGuestBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-medium text-[#7a5a3a] hover:bg-[#efe2cc] transition cursor-pointer"
+          >
+            Reset Default
+          </button>
+          <button
+            id="copyLinkBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#9a1b1b] to-[#741010] hover:from-[#ad2020] hover:to-[#8a1414] text-amber-50 text-xs sm:text-sm font-medium shadow-md transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+            </svg>
+            <span>Copy Personalized Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ZOOM / INSPECT LIGHTBOX MODAL (For reading photo fine print)
+       ========================================================= -->
+  <div
+    id="zoomModal"
+    class="fixed inset-0 z-50 hidden flex-col bg-black/92 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Inspect Invitation Card"
+  >
+    <div class="flex items-center justify-between px-4 py-3 border-b border-amber-400/20 bg-[#1c090b]/90">
+      <div id="zoomCaption" class="text-xs sm:text-sm font-cinzel text-amber-100 tracking-wide">
+        Invitation Card
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="zoomOutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-medium cursor-pointer">&minus;</button>
+        <span id="zoomLevelText" class="text-xs text-amber-200 w-11 text-center font-mono">100%</span>
+        <button id="zoomInBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-medium cursor-pointer">+</button>
+        <button id="zoomResetBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-medium cursor-pointer hidden sm:inline-block">Reset</button>
+        <button id="closeZoomModal" type="button" class="ml-2 p-1.5 rounded-lg bg-amber-900/50 hover:bg-amber-800 text-amber-100 cursor-pointer" aria-label="Close zoom view">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-auto zoom-scroll flex items-center justify-center p-4">
+      <img
+        id="zoomImage"
+        src=""
+        alt="Full resolution invitation card"
+        class="transition-transform duration-200 origin-center max-w-full max-h-full object-contain rounded shadow-2xl bg-white"
+      />
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#fdf9f1] text-[#6b0f0f] border border-[#c9a45c] shadow-2xl text-xs sm:text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300"
+    role="status"
+    aria-live="polite"
+  >
+    Link copied to clipboard!
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. CONFIGURATION & STATE
+      // =========================================================
+      const TOTAL_PAGES = 4;
+      const DEFAULT_GUEST_NAME = 'Dear Guest & Family';
+      // Exact Wedding Date & Time: February 12, 2027, 6:00 PM IST
+      const WEDDING_TARGET_MS = new Date('2027-02-12T18:00:00+05:30').getTime();
+
+      const PHOTO_META = {
+        1: {
+          src: 'WhatsApp Image 2026-12-22 at 3.51.05 PM.jpeg',
+          label: 'Page 2 — Bengali "শুভ বিবাহ" Title Card'
+        },
+        2: {
+          src: 'WhatsApp Image 2026-12-22 at 3.51.05 PM (1).jpg',
+          label: 'Page 3 — English Wedding Invitation'
+        },
+        3: {
+          src: 'WhatsApp Image 2026-12-22 at 3.51.06 PM.jpg',
+          label: 'Page 4 — Formal Bengali Wedding Invitation'
+        }
+      };
+
+      let currentPage = 0; // 0 = Cover, 1 = Title, 2 = English, 3 = Bengali
+      let guestName = DEFAULT_GUEST_NAME;
+      let zoomScale = 1;
+      let toastTimer = null;
+
+      // DOM References
+      const leaves = [
+        document.getElementById('leaf-0'),
+        document.getElementById('leaf-1'),
+        document.getElementById('leaf-2'),
+        document.getElementById('leaf-3')
+      ];
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnZoom = document.getElementById('btnZoom');
+      const edgePrev = document.getElementById('edgePrev');
+      const edgeNext = document.getElementById('edgeNext');
+      const coverFlipPrompt = document.getElementById('coverFlipPrompt');
+      const pagePills = document.querySelectorAll('.page-pill');
+      const bookStage = document.getElementById('bookStage');
+
+      // Personalize Modal DOM
+      const personalizeModal = document.getElementById('personalizeModal');
+      const topPersonalizeBtn = document.getElementById('topPersonalizeBtn');
+      const closePersonalizeModal = document.getElementById('closePersonalizeModal');
+      const guestPlaque = document.getElementById('guestPlaque');
+      const coverGuestName = document.getElementById('coverGuestName');
+      const guestNameInput = document.getElementById('guestNameInput');
+      const shareUrlPreview = document.getElementById('shareUrlPreview');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const resetGuestBtn = document.getElementById('resetGuestBtn');
+
+      // Zoom Modal DOM
+      const zoomModal = document.getElementById('zoomModal');
+      const zoomImage = document.getElementById('zoomImage');
+      const zoomCaption = document.getElementById('zoomCaption');
+      const zoomLevelText = document.getElementById('zoomLevelText');
+      const zoomInBtn = document.getElementById('zoomInBtn');
+      const zoomOutBtn = document.getElementById('zoomOutBtn');
+      const zoomResetBtn = document.getElementById('zoomResetBtn');
+      const closeZoomModal = document.getElementById('closeZoomModal');
+
+      const toastEl = document.getElementById('toast');
+
+      // =========================================================
+      // 2. TOAST NOTIFICATION HELPER
+      // =========================================================
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'pointer-events-none');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0', 'pointer-events-none');
+        }, 2600);
+      }
+
+      // =========================================================
+      // 3. 3D PAGE-FLIP ENGINE
+      // =========================================================
+      function goToPage(targetIndex) {
+        const clamped = Math.max(0, Math.min(TOTAL_PAGES - 1, targetIndex));
+        if (clamped === currentPage) return;
+
+        currentPage = clamped;
+
+        leaves.forEach((leaf, idx) => {
+          if (idx < currentPage) {
+            if (!leaf.classList.contains('flipped')) {
+              leaf.classList.add('turning');
+              setTimeout(() => leaf.classList.remove('turning'), 950);
+            }
+            leaf.classList.add('flipped');
+            // Flipped leaves sit behind so they don't obstruct the active page
+            leaf.style.zIndex = idx + 1;
+          } else {
+            if (leaf.classList.contains('flipped')) {
+              leaf.classList.add('turning');
+              setTimeout(() => leaf.classList.remove('turning'), 950);
+            }
+            leaf.classList.remove('flipped');
+            // Unflipped leaves stack top-to-bottom
+            leaf.style.zIndex = TOTAL_PAGES - idx + 2;
+          }
+        });
+
+        updateNavigationUI();
+      }
+
+      function updateNavigationUI() {
+        btnPrev.disabled = currentPage === 0;
+        btnNext.disabled = currentPage === TOTAL_PAGES - 1;
+
+        // Enable Zoom button on the 3 photo pages (pages 1, 2, 3)
+        btnZoom.disabled = currentPage === 0;
+
+        // Update edge zone visibility
+        edgePrev.style.pointerEvents = currentPage === 0 ? 'none' : 'auto';
+        edgeNext.style.pointerEvents = currentPage === TOTAL_PAGES - 1 ? 'none' : 'auto';
+
+        // Update active pill styling
+        pagePills.forEach((pill) => {
+          const target = Number(pill.dataset.target);
+          if (target === currentPage) {
+            pill.classList.add('bg-amber-400/20', 'text-amber-100', 'border', 'border-amber-300/50', 'shadow-sm');
+            pill.classList.remove('text-amber-200/70', 'hover:text-amber-100', 'hover:bg-white/5');
+          } else {
+            pill.classList.remove('bg-amber-400/20', 'text-amber-100', 'border', 'border-amber-300/50', 'shadow-sm');
+            pill.classList.add('text-amber-200/70', 'hover:text-amber-100', 'hover:bg-white/5');
+          }
+        });
+      }
+
+      // Navigation Event Listeners
+      btnPrev.addEventListener('click', () => goToPage(currentPage - 1));
+      btnNext.addEventListener('click', () => goToPage(currentPage + 1));
+      edgePrev.addEventListener('click', () => goToPage(currentPage - 1));
+      edgeNext.addEventListener('click', () => goToPage(currentPage + 1));
+      coverFlipPrompt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToPage(1);
+      });
+
+      pagePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          goToPage(Number(pill.dataset.target));
+        });
+      });
+
+      // Keyboard Arrow Navigation
+      document.addEventListener('keydown', (e) => {
+        if (!personalizeModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closePersonalize();
+          return;
+        }
+        if (!zoomModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeZoom();
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          goToPage(currentPage + 1);
+        } else if (e.key === 'ArrowLeft') {
+          goToPage(currentPage - 1);
+        }
+      });
+
+      // Touch Swipe Support for Mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      bookStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      bookStage.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        // Horizontal swipe threshold
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) {
+            goToPage(currentPage + 1);
+          } else {
+            goToPage(currentPage - 1);
+          }
+        }
+      }, { passive: true });
+
+      // =========================================================
+      // 4. CUSTOMIZABLE GUEST NAME & URL PARAMETER HANDLING
+      // =========================================================
+      function readGuestFromURL() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const paramName = params.get('guest') || params.get('name') || params.get('to');
+          if (paramName && paramName.trim().length > 0) {
+            return paramName.trim();
+          }
+        } catch (err) {
+          // Fallback safely if URLSearchParams fails
+        }
+        return DEFAULT_GUEST_NAME;
+      }
+
+      function buildShareUrl(name) {
+        const base = window.location.origin + window.location.pathname;
+        const trimmed = name.trim();
+        if (!trimmed || trimmed === DEFAULT_GUEST_NAME) {
+          return base;
+        }
+        return `${base}?guest=${encodeURIComponent(trimmed)}`;
+      }
+
+      function applyGuestName(name) {
+        const clean = name.trim();
+        guestName = clean.length > 0 ? clean : DEFAULT_GUEST_NAME;
+        coverGuestName.textContent = guestName;
+        shareUrlPreview.textContent = buildShareUrl(guestName);
+      }
+
+      function openPersonalize() {
+        guestNameInput.value = guestName === DEFAULT_GUEST_NAME ? '' : guestName;
+        shareUrlPreview.textContent = buildShareUrl(guestName);
+        personalizeModal.classList.remove('hidden');
+        personalizeModal.classList.add('flex');
+        setTimeout(() => guestNameInput.focus(), 80);
+      }
+
+      function closePersonalize() {
+        personalizeModal.classList.add('hidden');
+        personalizeModal.classList.remove('flex');
+      }
+
+      topPersonalizeBtn.addEventListener('click', openPersonalize);
+      guestPlaque.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPersonalize();
+      });
+      guestPlaque.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPersonalize();
+        }
+      });
+      closePersonalizeModal.addEventListener('click', closePersonalize);
+      personalizeModal.addEventListener('click', (e) => {
+        if (e.target === personalizeModal) closePersonalize();
+      });
+
+      guestNameInput.addEventListener('input', (e) => {
+        applyGuestName(e.target.value);
+      });
+
+      resetGuestBtn.addEventListener('click', () => {
+        guestNameInput.value = '';
+        applyGuestName(DEFAULT_GUEST_NAME);
+        showToast('Guest name reset to default');
+      });
+
+      // Copy Personalized Link using document.execCommand('copy') for iframe compatibility
+      copyLinkBtn.addEventListener('click', () => {
+        const urlToCopy = buildShareUrl(guestName);
+        const tempInput = document.createElement('textarea');
+        tempInput.value = urlToCopy;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+
+        if (copied) {
+          showToast('Personalized invitation link copied!');
+        } else {
+          showToast('Select and copy the link shown above.');
+        }
+      });
+
+      // =========================================================
+      // 5. ZOOM / INSPECT LIGHTBOX FOR PHOTO PAGES
+      // =========================================================
+      function updateZoomTransform() {
+        zoomImage.style.transform = `scale(${zoomScale})`;
+        zoomLevelText.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      function openZoom() {
+        const meta = PHOTO_META[currentPage];
+        if (!meta) return;
+        zoomImage.src = meta.src;
+        zoomCaption.textContent = meta.label;
+        zoomScale = 1;
+        updateZoomTransform();
+        zoomModal.classList.remove('hidden');
+        zoomModal.classList.add('flex');
+      }
+
+      function closeZoom() {
+        zoomModal.classList.add('hidden');
+        zoomModal.classList.remove('flex');
+      }
+
+      btnZoom.addEventListener('click', openZoom);
+      closeZoomModal.addEventListener('click', closeZoom);
+      zoomInBtn.addEventListener('click', () => {
+        zoomScale = Math.min(2.75, +(zoomScale + 0.25).toFixed(2));
+        updateZoomTransform();
+      });
+      zoomOutBtn.addEventListener('click', () => {
+        zoomScale = Math.max(0.75, +(zoomScale - 0.25).toFixed(2));
+        updateZoomTransform();
+      });
+      zoomResetBtn.addEventListener('click', () => {
+        zoomScale = 1;
+        updateZoomTransform();
+      });
+
+      // =========================================================
+      // 6. LIVE COUNTDOWN TIMER TO FEB 12, 2027, 6:00 PM IST
+      // =========================================================
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const countdownGrid = document.getElementById('countdownGrid');
+      const countdownCelebrate = document.getElementById('countdownCelebrate');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = WEDDING_TARGET_MS - now;
+
+        if (diff <= 0) {
+          countdownGrid.classList.add('hidden');
+          countdownCelebrate.classList.remove('hidden');
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      // =========================================================
+      // 7. INITIALIZATION
+      // =========================================================
+      applyGuestName(readGuestFromURL());
+      updateNavigationUI();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
