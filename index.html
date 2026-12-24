@@ -1132,17 +1132,28 @@
         personalizeModal.classList.remove('flex');
       }
 
-      topPersonalizeBtn.addEventListener('click', openPersonalize);
-      guestPlaque.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openPersonalize();
-      });
-      guestPlaque.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
+      const isPersonalizedLink = readGuestFromURL() !== DEFAULT_GUEST_NAME;
+
+      if (isPersonalizedLink) {
+        topPersonalizeBtn.classList.add('hidden');
+        guestPlaque.style.cursor = 'default';
+        guestPlaque.style.pointerEvents = 'none';
+        guestPlaque.removeAttribute('title');
+        guestPlaque.removeAttribute('tabindex');
+      } else {
+        topPersonalizeBtn.addEventListener('click', openPersonalize);
+        guestPlaque.addEventListener('click', (e) => {
+          e.stopPropagation();
           openPersonalize();
-        }
-      });
+        });
+        guestPlaque.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPersonalize();
+          }
+        });
+      }
+
       closePersonalizeModal.addEventListener('click', closePersonalize);
       personalizeModal.addEventListener('click', (e) => {
         if (e.target === personalizeModal) closePersonalize();
