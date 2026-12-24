@@ -37,8 +37,7 @@
       overflow-x: hidden;
       font-family: 'Inter', sans-serif;
       /* Warm deep velvet burgundy-brown ambient backdrop */
-      background:
-        radial-gradient(circle at 50% 35%, #4a1c1f 0%, #2b0f12 52%, #19080a 100%);
+      background: radial-gradient(circle at 50% 35%, #4a1c1f 0%, #2b0f12 52%, #19080a 100%);
       color: #f8f0e3;
     }
 
@@ -129,9 +128,7 @@
       border-radius: 6px;
       overflow: hidden;
       background-color: #ffffff;
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.32),
-        inset 0 0 0 1px rgba(168, 134, 76, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(168, 134, 76, 0.25);
     }
 
     /* Back face of a turned page (warm cream paper texture) */
@@ -211,25 +208,16 @@
       width: 100%;
       height: 100%;
       position: relative;
-      background:
-        radial-gradient(ellipse at 50% 45%, #fffdf8 0%, #fdf8ee 55%, #f6ebda 100%);
+      background: radial-gradient(ellipse at 50% 45%, #fffdf8 0%, #fdf8ee 55%, #f6ebda 100%);
       color: var(--crimson);
       overflow: hidden;
     }
 
     /* Typography helpers */
-    .font-bengali {
-      font-family: 'Noto Serif Bengali', serif;
-    }
-    .font-script {
-      font-family: 'Great Vibes', cursive;
-    }
-    .font-serif-royal {
-      font-family: 'Cormorant Garamond', serif;
-    }
-    .font-cinzel {
-      font-family: 'Cinzel', serif;
-    }
+    .font-bengali { font-family: 'Noto Serif Bengali', serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-serif-royal { font-family: 'Cormorant Garamond', serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
 
     /* Cover Inner Content Layout using cqw for 100% crisp scaling at all sizes */
     .cover-content {
@@ -438,6 +426,7 @@
       z-index: 25;
       cursor: pointer;
     }
+
     .edge-zone-left { left: 0; }
     .edge-zone-right { right: 0; }
 
@@ -465,9 +454,11 @@
         Anindita &amp; Koustav
       </span>
     </div>
+
     <div class="text-[11px] sm:text-xs text-amber-200/75 tracking-wide hidden sm:block">
       Swipe, click edges, or use arrow keys to flip pages
     </div>
+
     <button
       id="topPersonalizeBtn"
       type="button"
@@ -498,7 +489,7 @@
         <div class="page-face">
           <div class="photo-page-container">
             <img
-              src="page3.jpeg"
+              src="page3.jpeg?v=2"
               alt="Formal Bengali Wedding Invitation Card for Anindita and Koustav"
               class="photo-page-img"
               draggable="false"
@@ -516,7 +507,7 @@
         <div class="page-face">
           <div class="photo-page-container">
             <img
-              src="page2.jpeg"
+              src="page1.jpeg?v=2"
               alt="English Wedding Invitation Card for Anindita and Koustav"
               class="photo-page-img"
               draggable="false"
@@ -534,7 +525,7 @@
         <div class="page-face">
           <div class="photo-page-container">
             <img
-              src="page1.jpeg"
+              src="page2.jpeg?v=2"
               alt="Bengali Shubho Bibaho Title Card for Anindita and Koustav"
               class="photo-page-img"
               draggable="false"
@@ -551,7 +542,6 @@
       <div class="page-leaf" id="leaf-0" data-page="0" style="z-index: 4;">
         <div class="page-face">
           <div class="cover-canvas">
-
             <!-- Delicate Hand-Drawn Style SVG Floral Vines, Scalloped Crimson Border & Chandmala Tassels -->
             <svg
               class="absolute inset-0 w-full h-full pointer-events-none"
@@ -569,6 +559,7 @@
                   <ellipse cx="9" cy="0" rx="9" ry="4.5" fill="#f3c59f" opacity="0.45" />
                   <circle cx="0" cy="0" r="3.5" fill="#d97a38" opacity="0.55" />
                 </g>
+
                 <!-- Hanging Red Chandmala / Tassel Motif -->
                 <g id="chandmala">
                   <circle cx="0" cy="0" r="24" fill="none" stroke="#9A1B1B" stroke-width="2.6" />
@@ -714,7 +705,6 @@
               <span>Flip to Open</span>
               <span>&rarr;</span>
             </button>
-
           </div>
           <div class="fold-sheen"></div>
         </div>
@@ -726,7 +716,6 @@
   <!-- Floating Bottom Navigation Toolbar -->
   <footer class="relative z-20 w-full max-w-3xl mt-2 px-1">
     <div class="bg-[#230c0e]/90 backdrop-blur-md border border-amber-400/25 rounded-2xl px-2.5 py-2 sm:px-4 sm:py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2">
-
       <!-- Prev Button -->
       <button
         id="btnPrev"
@@ -909,20 +898,21 @@
       // =========================================================
       const TOTAL_PAGES = 4;
       const DEFAULT_GUEST_NAME = 'Dear Guest & Family';
+
       // Exact Wedding Date & Time: February 12, 2027, 6:00 PM IST
       const WEDDING_TARGET_MS = new Date('2027-02-12T18:00:00+05:30').getTime();
 
       const PHOTO_META = {
         1: {
-          src: 'page1.jpeg',
+          src: 'page2.jpeg?v=2',
           label: 'Page 2 — Bengali "শুভ বিবাহ" Title Card'
         },
         2: {
-          src: 'page2.jpeg',
+          src: 'page1.jpeg?v=2',
           label: 'Page 3 — English Wedding Invitation'
         },
         3: {
-          src: 'page3.jpeg',
+          src: 'page3.jpeg?v=2',
           label: 'Page 4 — Formal Bengali Wedding Invitation'
         }
       };
@@ -1077,7 +1067,6 @@
       // Touch Swipe Support for Mobile
       let touchStartX = 0;
       let touchStartY = 0;
-
       bookStage.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         touchStartX = e.touches[0].clientX;
@@ -1180,7 +1169,6 @@
         document.body.appendChild(tempInput);
         tempInput.select();
         tempInput.setSelectionRange(0, 99999);
-
         let copied = false;
         try {
           copied = document.execCommand('copy');
@@ -1188,7 +1176,6 @@
           copied = false;
         }
         document.body.removeChild(tempInput);
-
         if (copied) {
           showToast('Personalized invitation link copied!');
         } else {
