@@ -36,12 +36,10 @@
       min-height: 100dvh;
       overflow-x: hidden;
       font-family: 'Inter', sans-serif;
-      /* Warm deep velvet burgundy-brown ambient backdrop */
       background: radial-gradient(circle at 50% 35%, #4a1c1f 0%, #2b0f12 52%, #19080a 100%);
       color: #f8f0e3;
     }
 
-    /* Subtle ambient damask/grain texture overlay */
     .ambient-bg::before {
       content: "";
       position: fixed;
@@ -52,7 +50,6 @@
       z-index: 0;
     }
 
-    /* 3D Book / Card Stage */
     .book-stage {
       perspective: 2200px;
       perspective-origin: 50% 50%;
@@ -65,14 +62,12 @@
       -webkit-user-select: none;
     }
 
-    /* Ensure landscape card never exceeds viewport height on wide/short screens */
     @media (min-aspect-ratio: 1.2/1) {
       .book-stage {
         width: min(92vw, calc((100dvh - 155px) * 1.414), 920px);
       }
     }
 
-    /* Soft ambient drop shadow beneath the physical card stack */
     .book-shadow {
       position: absolute;
       inset: 2% 1.5% -2.5% 1.5%;
@@ -83,7 +78,6 @@
       pointer-events: none;
     }
 
-    /* Subtle stacked paper edges on the right side */
     .paper-stack-edge {
       position: absolute;
       top: 4px;
@@ -103,7 +97,6 @@
       pointer-events: none;
     }
 
-    /* Individual 3D Page Leaf */
     .page-leaf {
       position: absolute;
       inset: 0;
@@ -119,7 +112,6 @@
       pointer-events: none;
     }
 
-    /* Front & Back Faces of each leaf */
     .page-face {
       position: absolute;
       inset: 0;
@@ -131,7 +123,6 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(168, 134, 76, 0.25);
     }
 
-    /* Back face of a turned page (warm cream paper texture) */
     .page-back {
       transform: rotateY(180deg);
       background: linear-gradient(135deg, #f6ecdc 0%, #ede0cb 100%);
@@ -140,7 +131,6 @@
       justify-content: center;
     }
 
-    /* Realistic spine crease shadow on the left edge of every page */
     .page-face::after {
       content: "";
       position: absolute;
@@ -158,7 +148,6 @@
       z-index: 10;
     }
 
-    /* Dynamic fold lighting overlay during turn */
     .fold-sheen {
       position: absolute;
       inset: 0;
@@ -179,7 +168,6 @@
       opacity: 1;
     }
 
-    /* Pure unmodified photo container */
     .photo-page-container {
       width: 100%;
       height: 100%;
@@ -196,13 +184,9 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      /* Zero filters, zero tints, zero alterations */
       filter: none;
     }
 
-    /* =========================================
-       COVER PAGE (Page 1) — Container-Query Scaled
-       ========================================= */
     .cover-canvas {
       container-type: inline-size;
       width: 100%;
@@ -213,13 +197,11 @@
       overflow: hidden;
     }
 
-    /* Typography helpers */
     .font-bengali { font-family: 'Noto Serif Bengali', serif; }
     .font-script { font-family: 'Great Vibes', cursive; }
     .font-serif-royal { font-family: 'Cormorant Garamond', serif; }
     .font-cinzel { font-family: 'Cinzel', serif; }
 
-    /* Cover Inner Content Layout using cqw for 100% crisp scaling at all sizes */
     .cover-content {
       position: relative;
       z-index: 5;
@@ -274,7 +256,6 @@
       font-style: italic;
     }
 
-    /* Guest Name Plaque */
     .guest-plaque {
       background: linear-gradient(
         90deg,
@@ -331,7 +312,6 @@
       word-break: break-word;
     }
 
-    /* Live Countdown Boxes */
     .countdown-grid {
       display: flex;
       align-items: center;
@@ -380,7 +360,6 @@
       border-radius: 999px;
     }
 
-    /* Venue Footer Line */
     .cover-venue {
       font-size: 1.48cqw;
       font-weight: 600;
@@ -390,7 +369,6 @@
       max-width: 88%;
     }
 
-    /* Subtle "Flip to Open" prompt in bottom-right */
     .flip-prompt-btn {
       position: absolute;
       right: 4.2cqw;
@@ -417,7 +395,6 @@
       transform: translateX(2px);
     }
 
-    /* Edge click zones for intuitive flipping */
     .edge-zone {
       position: absolute;
       top: 0;
@@ -430,7 +407,6 @@
     .edge-zone-left { left: 0; }
     .edge-zone-right { right: 0; }
 
-    /* Custom scrollbar for zoom modal */
     .zoom-scroll::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -482,14 +458,12 @@
       <div id="edgePrev" class="edge-zone edge-zone-left" title="Previous Page" aria-label="Previous Page"></div>
       <div id="edgeNext" class="edge-zone edge-zone-right" title="Next Page" aria-label="Next Page"></div>
 
-      <!-- =========================================================
-           PAGE 4 (Bottom Leaf): Formal Bengali Wedding Invitation
-           ========================================================= -->
+      <!-- PAGE 4: Formal Bengali Wedding Invitation -->
       <div class="page-leaf" id="leaf-3" data-page="3" style="z-index: 1;">
         <div class="page-face">
           <div class="photo-page-container">
             <img
-              src="page3.jpeg?v=2"
+              src="page3.jpeg?v=3"
               alt="Formal Bengali Wedding Invitation Card for Anindita and Koustav"
               class="photo-page-img"
               draggable="false"
@@ -500,14 +474,12 @@
         <div class="page-back"></div>
       </div>
 
-      <!-- =========================================================
-           PAGE 3: English Wedding Invitation Card
-           ========================================================= -->
+      <!-- PAGE 3: English Wedding Invitation Card -->
       <div class="page-leaf" id="leaf-2" data-page="2" style="z-index: 2;">
         <div class="page-face">
           <div class="photo-page-container">
             <img
-              src="page1.jpeg?v=2"
+              src="page2.jpeg?v=3"
               alt="English Wedding Invitation Card for Anindita and Koustav"
               class="photo-page-img"
               draggable="false"
@@ -518,14 +490,12 @@
         <div class="page-back"></div>
       </div>
 
-      <!-- =========================================================
-           PAGE 2: Bengali "শুভ বিবাহ" Title / Envelope Card
-           ========================================================= -->
+      <!-- PAGE 2: Bengali "শুভ বিবাহ" Title / Envelope Card -->
       <div class="page-leaf" id="leaf-1" data-page="1" style="z-index: 3;">
         <div class="page-face">
           <div class="photo-page-container">
             <img
-              src="page2.jpeg?v=2"
+              src="page1.jpeg?v=3"
               alt="Bengali Shubho Bibaho Title Card for Anindita and Koustav"
               class="photo-page-img"
               draggable="false"
@@ -536,13 +506,10 @@
         <div class="page-back"></div>
       </div>
 
-      <!-- =========================================================
-           PAGE 1 (Front Cover): Matching Traditional Bengali Aesthetic
-           ========================================================= -->
+      <!-- PAGE 1 (Front Cover) -->
       <div class="page-leaf" id="leaf-0" data-page="0" style="z-index: 4;">
         <div class="page-face">
           <div class="cover-canvas">
-            <!-- Delicate Hand-Drawn Style SVG Floral Vines, Scalloped Crimson Border & Chandmala Tassels -->
             <svg
               class="absolute inset-0 w-full h-full pointer-events-none"
               viewBox="0 0 1000 707"
@@ -551,7 +518,6 @@
               aria-hidden="true"
             >
               <defs>
-                <!-- Soft peach/amber floral blossom -->
                 <g id="blossom">
                   <ellipse cx="0" cy="-9" rx="4.5" ry="9" fill="#f3c59f" opacity="0.45" />
                   <ellipse cx="0" cy="9" rx="4.5" ry="9" fill="#f3c59f" opacity="0.45" />
@@ -560,17 +526,14 @@
                   <circle cx="0" cy="0" r="3.5" fill="#d97a38" opacity="0.55" />
                 </g>
 
-                <!-- Hanging Red Chandmala / Tassel Motif -->
                 <g id="chandmala">
                   <circle cx="0" cy="0" r="24" fill="none" stroke="#9A1B1B" stroke-width="2.6" />
                   <circle cx="0" cy="0" r="18" fill="none" stroke="#9A1B1B" stroke-width="1.2" stroke-dasharray="3 3" />
                   <circle cx="0" cy="0" r="6" fill="#9A1B1B" />
-                  <!-- Inner petals -->
                   <path d="M0 -15 L3 -6 L0 -2 L-3 -6 Z" fill="#9A1B1B" />
                   <path d="M0 15 L3 6 L0 2 L-3 6 Z" fill="#9A1B1B" />
                   <path d="M-15 0 L-6 3 L-2 0 L-6 -3 Z" fill="#9A1B1B" />
                   <path d="M15 0 L6 3 L2 0 L6 -3 Z" fill="#9A1B1B" />
-                  <!-- Hanging strings & droplets -->
                   <line x1="-13" y1="20" x2="-13" y2="110" stroke="#9A1B1B" stroke-width="1.5" />
                   <path d="M-13 110 C-17 120 -16 128 -13 135 C-10 128 -9 120 -13 110 Z" fill="#9A1B1B" />
                   <line x1="0" y1="24" x2="0" y2="155" stroke="#9A1B1B" stroke-width="1.6" />
@@ -580,7 +543,6 @@
                 </g>
               </defs>
 
-              <!-- Subtle scattered floral vine background accents -->
               <g opacity="0.65">
                 <path d="M35 190 Q95 160 130 220 T110 340 T145 470" fill="none" stroke="#c79b6b" stroke-width="1.2" />
                 <path d="M965 190 Q905 160 870 220 T890 340 T855 470" fill="none" stroke="#c79b6b" stroke-width="1.2" />
@@ -594,23 +556,18 @@
                 <use href="#blossom" x="855" y="545" transform="scale(0.9)" />
                 <use href="#blossom" x="260" y="72" transform="scale(0.75)" />
                 <use href="#blossom" x="740" y="72" transform="scale(0.75)" />
-                <!-- Tiny vermilion berry dots -->
                 <circle cx="112" cy="245" r="2.2" fill="#b32a2a" opacity="0.55" />
                 <circle cx="96" cy="360" r="2" fill="#b32a2a" opacity="0.55" />
                 <circle cx="888" cy="245" r="2.2" fill="#b32a2a" opacity="0.55" />
                 <circle cx="904" cy="360" r="2" fill="#b32a2a" opacity="0.55" />
               </g>
 
-              <!-- Outer Crimson Ornamental Frame -->
               <rect x="24" y="22" width="952" height="663" rx="6" fill="none" stroke="#8F1616" stroke-width="2.6" />
-              <!-- Inner Antique Gold Frame -->
               <rect x="33" y="31" width="934" height="645" rx="4" fill="none" stroke="#B69150" stroke-width="1.2" stroke-dasharray="6 4" />
 
-              <!-- Hanging Red Chandmala Motifs in Top Left & Top Right -->
               <use href="#chandmala" x="78" y="74" />
               <use href="#chandmala" x="922" y="74" />
 
-              <!-- Antique Gold / Crimson Corner Flourishes (Bottom Left & Bottom Right) -->
               <g stroke="#9A1B1B" fill="none" stroke-width="2" opacity="0.88">
                 <path d="M44 630 Q44 662 76 662 M54 615 Q58 650 96 652 M48 648 C65 645 75 635 82 618" />
                 <path d="M956 630 Q956 662 924 662 M946 615 Q942 650 904 652 M952 648 C935 645 925 635 918 618" />
@@ -621,22 +578,18 @@
               </g>
             </svg>
 
-            <!-- Cover Page Content -->
             <div class="cover-content">
-              <!-- Top Auspicious Header -->
               <div>
                 <div class="cover-top-bengali font-bengali">শুভ বিবাহ</div>
                 <div class="cover-top-sanskrit font-cinzel">Shree Shree Prajapataya Namah</div>
               </div>
 
-              <!-- Couple Names -->
               <div class="cover-couple-wrap">
                 <div class="cover-couple-names font-script">
                   <span>Anindita</span>
                   <span class="cover-couple-amp font-serif-royal">&amp;</span>
                   <span>Koustav</span>
                 </div>
-                <!-- Delicate Gold Ornamental Divider -->
                 <div class="flex items-center justify-center gap-2 mt-[0.3cqw] w-[36cqw]">
                   <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#A8864C] to-[#9A1B1B]"></div>
                   <svg class="w-[2cqw] h-[2cqw] text-[#9A1B1B]" viewBox="0 0 24 24" fill="currentColor">
@@ -646,7 +599,6 @@
                 </div>
               </div>
 
-              <!-- Customizable Guest Name Plaque -->
               <div
                 id="guestPlaque"
                 class="guest-plaque"
@@ -664,7 +616,6 @@
                 </div>
               </div>
 
-              <!-- Live Countdown Timer to 12 Feb 2027, 6:00 PM IST -->
               <div id="countdownWrapper">
                 <div id="countdownGrid" class="countdown-grid">
                   <div class="countdown-box">
@@ -689,14 +640,12 @@
                 </div>
               </div>
 
-              <!-- Date & Venue Footer -->
               <div class="cover-venue font-serif-royal">
                 Friday, 12th February 2027 &bull; 6:00 PM Onwards<br />
                 &ldquo;Arjama&rdquo;, 838 Lake Town, Block &lsquo;A&rsquo;, Kolkata
               </div>
             </div>
 
-            <!-- Interactive Flip to Open Prompt -->
             <button
               id="coverFlipPrompt"
               type="button"
@@ -716,7 +665,6 @@
   <!-- Floating Bottom Navigation Toolbar -->
   <footer class="relative z-20 w-full max-w-3xl mt-2 px-1">
     <div class="bg-[#230c0e]/90 backdrop-blur-md border border-amber-400/25 rounded-2xl px-2.5 py-2 sm:px-4 sm:py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2">
-      <!-- Prev Button -->
       <button
         id="btnPrev"
         type="button"
@@ -729,7 +677,6 @@
         <span class="hidden sm:inline">Prev</span>
       </button>
 
-      <!-- Clickable Page Pills -->
       <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap justify-center" role="tablist" aria-label="Invitation pages">
         <button type="button" class="page-pill px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer" data-target="0">1. Cover</button>
         <button type="button" class="page-pill px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer" data-target="1">2. Title</button>
@@ -737,7 +684,6 @@
         <button type="button" class="page-pill px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer" data-target="3">4. Bengali</button>
       </div>
 
-      <!-- Right Actions: Zoom & Next -->
       <div class="flex items-center gap-1.5">
         <button
           id="btnZoom"
@@ -766,9 +712,7 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       PERSONALIZE & SHARE MODAL
-       ========================================================= -->
+  <!-- PERSONALIZE & SHARE MODAL -->
   <div
     id="personalizeModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4"
@@ -843,9 +787,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       ZOOM / INSPECT LIGHTBOX MODAL (For reading photo fine print)
-       ========================================================= -->
+  <!-- ZOOM / INSPECT LIGHTBOX MODAL -->
   <div
     id="zoomModal"
     class="fixed inset-0 z-50 hidden flex-col bg-black/92 backdrop-blur-md"
@@ -893,36 +835,30 @@
     (function () {
       'use strict';
 
-      // =========================================================
-      // 1. CONFIGURATION & STATE
-      // =========================================================
       const TOTAL_PAGES = 4;
       const DEFAULT_GUEST_NAME = 'Dear Guest & Family';
-
-      // Exact Wedding Date & Time: February 12, 2027, 6:00 PM IST
       const WEDDING_TARGET_MS = new Date('2027-02-12T18:00:00+05:30').getTime();
 
       const PHOTO_META = {
         1: {
-          src: 'page2.jpeg?v=2',
+          src: 'page1.jpeg?v=3',
           label: 'Page 2 — Bengali "শুভ বিবাহ" Title Card'
         },
         2: {
-          src: 'page1.jpeg?v=2',
+          src: 'page2.jpeg?v=3',
           label: 'Page 3 — English Wedding Invitation'
         },
         3: {
-          src: 'page3.jpeg?v=2',
+          src: 'page3.jpeg?v=3',
           label: 'Page 4 — Formal Bengali Wedding Invitation'
         }
       };
 
-      let currentPage = 0; // 0 = Cover, 1 = Title, 2 = English, 3 = Bengali
+      let currentPage = 0;
       let guestName = DEFAULT_GUEST_NAME;
       let zoomScale = 1;
       let toastTimer = null;
 
-      // DOM References
       const leaves = [
         document.getElementById('leaf-0'),
         document.getElementById('leaf-1'),
@@ -938,7 +874,6 @@
       const pagePills = document.querySelectorAll('.page-pill');
       const bookStage = document.getElementById('bookStage');
 
-      // Personalize Modal DOM
       const personalizeModal = document.getElementById('personalizeModal');
       const topPersonalizeBtn = document.getElementById('topPersonalizeBtn');
       const closePersonalizeModal = document.getElementById('closePersonalizeModal');
@@ -949,7 +884,6 @@
       const copyLinkBtn = document.getElementById('copyLinkBtn');
       const resetGuestBtn = document.getElementById('resetGuestBtn');
 
-      // Zoom Modal DOM
       const zoomModal = document.getElementById('zoomModal');
       const zoomImage = document.getElementById('zoomImage');
       const zoomCaption = document.getElementById('zoomCaption');
@@ -961,9 +895,6 @@
 
       const toastEl = document.getElementById('toast');
 
-      // =========================================================
-      // 2. TOAST NOTIFICATION HELPER
-      // =========================================================
       function showToast(message) {
         toastEl.textContent = message;
         toastEl.classList.remove('opacity-0', 'pointer-events-none');
@@ -975,9 +906,6 @@
         }, 2600);
       }
 
-      // =========================================================
-      // 3. 3D PAGE-FLIP ENGINE
-      // =========================================================
       function goToPage(targetIndex) {
         const clamped = Math.max(0, Math.min(TOTAL_PAGES - 1, targetIndex));
         if (clamped === currentPage) return;
@@ -991,7 +919,6 @@
               setTimeout(() => leaf.classList.remove('turning'), 950);
             }
             leaf.classList.add('flipped');
-            // Flipped leaves sit behind so they don't obstruct the active page
             leaf.style.zIndex = idx + 1;
           } else {
             if (leaf.classList.contains('flipped')) {
@@ -999,7 +926,6 @@
               setTimeout(() => leaf.classList.remove('turning'), 950);
             }
             leaf.classList.remove('flipped');
-            // Unflipped leaves stack top-to-bottom
             leaf.style.zIndex = TOTAL_PAGES - idx + 2;
           }
         });
@@ -1010,15 +936,10 @@
       function updateNavigationUI() {
         btnPrev.disabled = currentPage === 0;
         btnNext.disabled = currentPage === TOTAL_PAGES - 1;
-
-        // Enable Zoom button on the 3 photo pages (pages 1, 2, 3)
         btnZoom.disabled = currentPage === 0;
-
-        // Update edge zone visibility
         edgePrev.style.pointerEvents = currentPage === 0 ? 'none' : 'auto';
         edgeNext.style.pointerEvents = currentPage === TOTAL_PAGES - 1 ? 'none' : 'auto';
 
-        // Update active pill styling
         pagePills.forEach((pill) => {
           const target = Number(pill.dataset.target);
           if (target === currentPage) {
@@ -1031,7 +952,6 @@
         });
       }
 
-      // Navigation Event Listeners
       btnPrev.addEventListener('click', () => goToPage(currentPage - 1));
       btnNext.addEventListener('click', () => goToPage(currentPage + 1));
       edgePrev.addEventListener('click', () => goToPage(currentPage - 1));
@@ -1047,7 +967,6 @@
         });
       });
 
-      // Keyboard Arrow Navigation
       document.addEventListener('keydown', (e) => {
         if (!personalizeModal.classList.contains('hidden')) {
           if (e.key === 'Escape') closePersonalize();
@@ -1064,7 +983,6 @@
         }
       });
 
-      // Touch Swipe Support for Mobile
       let touchStartX = 0;
       let touchStartY = 0;
       bookStage.addEventListener('touchstart', (e) => {
@@ -1077,7 +995,6 @@
         if (e.changedTouches.length !== 1) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        // Horizontal swipe threshold
         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           if (dx < 0) {
             goToPage(currentPage + 1);
@@ -1087,9 +1004,6 @@
         }
       }, { passive: true });
 
-      // =========================================================
-      // 4. CUSTOMIZABLE GUEST NAME & URL PARAMETER HANDLING
-      // =========================================================
       function readGuestFromURL() {
         try {
           const params = new URLSearchParams(window.location.search);
@@ -1097,9 +1011,7 @@
           if (paramName && paramName.trim().length > 0) {
             return paramName.trim();
           }
-        } catch (err) {
-          // Fallback safely if URLSearchParams fails
-        }
+        } catch (err) {}
         return DEFAULT_GUEST_NAME;
       }
 
@@ -1169,7 +1081,6 @@
         showToast('Guest name reset to default');
       });
 
-      // Copy Personalized Link using document.execCommand('copy') for iframe compatibility
       copyLinkBtn.addEventListener('click', () => {
         const urlToCopy = buildShareUrl(guestName);
         const tempInput = document.createElement('textarea');
@@ -1194,9 +1105,6 @@
         }
       });
 
-      // =========================================================
-      // 5. ZOOM / INSPECT LIGHTBOX FOR PHOTO PAGES
-      // =========================================================
       function updateZoomTransform() {
         zoomImage.style.transform = `scale(${zoomScale})`;
         zoomLevelText.textContent = `${Math.round(zoomScale * 100)}%`;
@@ -1233,9 +1141,6 @@
         updateZoomTransform();
       });
 
-      // =========================================================
-      // 6. LIVE COUNTDOWN TIMER TO FEB 12, 2027, 6:00 PM IST
-      // =========================================================
       const cdDays = document.getElementById('cdDays');
       const cdHours = document.getElementById('cdHours');
       const cdMinutes = document.getElementById('cdMinutes');
@@ -1265,9 +1170,6 @@
         cdSeconds.textContent = String(seconds).padStart(2, '0');
       }
 
-      // =========================================================
-      // 7. INITIALIZATION
-      // =========================================================
       applyGuestName(readGuestFromURL());
       updateNavigationUI();
       updateCountdown();
